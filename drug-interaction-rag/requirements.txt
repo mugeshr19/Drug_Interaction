@@ -1,0 +1,48 @@
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.12
+
+# Rate limiting
+slowapi==0.1.9
+
+# Config
+pydantic-settings==2.4.0
+
+# Logging
+structlog==24.4.0
+
+# AWS
+boto3==1.35.0
+
+# Vector store
+faiss-cpu==1.8.0
+opensearch-py==2.7.1
+requests-aws4auth==1.3.1
+
+# Database
+sqlalchemy==2.0.35
+asyncpg==0.29.0
+alembic==1.13.3
+
+# Cache
+redis==5.1.0
+
+# Document parsing
+pypdf==4.3.1
+
+# Ingestion utilities
+tiktoken==0.7.0
+tqdm==4.66.5
+
+# Auth
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Evaluation
+ragas==0.2.6
+datasets==2.20.0
+pandas==2.2.2
+
+# Utilities
+numpy==1.26.4

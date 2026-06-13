@@ -1,0 +1,60 @@
+{
+  "interactions": [
+    {
+      "drug_a": "Warfarin",
+      "drug_b": "Ibuprofen",
+      "severity": "MAJOR",
+      "section": "DRUG INTERACTIONS",
+      "text": "Ibuprofen and other NSAIDs increase the anticoagulant effect of warfarin through several mechanisms: inhibition of platelet aggregation, displacement of warfarin from albumin binding sites, and potential GI mucosal injury. The combination significantly elevates the risk of major bleeding events, particularly GI haemorrhage. If an analgesic is required, acetaminophen (paracetamol) at the lowest effective dose is preferred. When concurrent use is unavoidable, monitor INR at least weekly and inspect for signs of bleeding."
+    },
+    {
+      "drug_a": "Digoxin",
+      "drug_b": "Amiodarone",
+      "severity": "MAJOR",
+      "section": "DRUG INTERACTIONS",
+      "text": "Amiodarone inhibits both P-glycoprotein (P-gp) and CYP3A4, the primary transporters and metabolising enzymes for digoxin. Co-administration increases digoxin plasma concentrations by 70–100%, leading to digoxin toxicity characterised by bradycardia, AV block, nausea, and visual disturbances. Reduce digoxin dose by 30–50% when initiating amiodarone and monitor serum digoxin levels and ECG closely."
+    },
+    {
+      "drug_a": "Sildenafil",
+      "drug_b": "Nitrates",
+      "severity": "MAJOR",
+      "section": "CONTRAINDICATIONS",
+      "text": "Sildenafil and other PDE5 inhibitors potentiate the vasodilatory effects of nitric oxide donors including organic nitrates (nitroglycerin, isosorbide mononitrate). Co-administration causes severe, potentially life-threatening hypotension. This combination is absolutely contraindicated. Patients must be informed to avoid all nitrate formulations, including sublingual nitroglycerin for acute angina, for at least 24 hours after sildenafil (48 hours for tadalafil)."
+    },
+    {
+      "drug_a": "Lithium",
+      "drug_b": "Hydrochlorothiazide",
+      "severity": "MODERATE",
+      "section": "DRUG INTERACTIONS",
+      "text": "Thiazide diuretics reduce renal lithium clearance by causing sodium depletion, which triggers compensatory proximal tubule reabsorption of both sodium and lithium. This can raise serum lithium concentrations to toxic levels (>1.5 mmol/L), manifesting as tremor, confusion, ataxia, and in severe cases, seizures and cardiac arrhythmias. Monitor serum lithium levels weekly for the first month and after any diuretic dose change. Consider loop diuretics as an alternative."
+    },
+    {
+      "drug_a": "Sertraline",
+      "drug_b": "Linezolid",
+      "severity": "MAJOR",
+      "section": "CONTRAINDICATIONS",
+      "text": "Linezolid is a reversible, non-selective monoamine oxidase inhibitor (MAOI). Co-administration with SSRIs such as sertraline substantially increases synaptic serotonin concentrations, precipitating serotonin syndrome — a potentially fatal triad of mental status changes, autonomic instability, and neuromuscular abnormalities. This combination is contraindicated. A washout period of at least 14 days after stopping sertraline (or 5 half-lives for other SSRIs) is required before initiating linezolid."
+    },
+    {
+      "drug_a": "Metoprolol",
+      "drug_b": "Verapamil",
+      "severity": "MODERATE",
+      "section": "WARNINGS AND PRECAUTIONS",
+      "text": "Both metoprolol (beta-blocker) and verapamil (non-dihydropyridine calcium channel blocker) suppress AV nodal conduction and reduce cardiac contractility. The combination produces additive negative chronotropic and inotropic effects, increasing risk of symptomatic bradycardia, AV block, and acute decompensated heart failure. Avoid IV verapamil in patients on beta-blockers. If oral co-administration is necessary, use with caution at low doses and monitor ECG and haemodynamic status."
+    },
+    {
+      "drug_a": "Azithromycin",
+      "drug_b": "Hydroxychloroquine",
+      "severity": "MODERATE",
+      "section": "WARNINGS AND PRECAUTIONS",
+      "text": "Both azithromycin and hydroxychloroquine independently prolong the cardiac QT interval. Concurrent use produces additive QT prolongation, increasing risk of Torsades de Pointes and potentially fatal ventricular arrhythmias, particularly in patients with pre-existing QT prolongation, hypokalaemia, or hypomagnesaemia. Baseline and on-treatment ECG monitoring is essential if this combination cannot be avoided."
+    },
+    {
+      "drug_a": "Rifampicin",
+      "drug_b": "Oral Contraceptives",
+      "severity": "MAJOR",
+      "section": "DRUG INTERACTIONS",
+      "text": "Rifampicin is a potent inducer of CYP3A4 and P-glycoprotein. It markedly increases hepatic metabolism of ethinylestradiol and progestogen components of combined oral contraceptives, reducing their plasma concentrations and contraceptive efficacy. Unintended pregnancy has been reported. Patients should use a non-hormonal contraceptive method during rifampicin therapy and for at least 4 weeks after discontinuation."
+    }
+  ]
+}

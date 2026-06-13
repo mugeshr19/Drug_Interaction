@@ -1,0 +1,128 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# DrugCheck — Drug Interaction RAG  |  docker-compose.yml
+#
+# Services
+#   backend   FastAPI + RAG pipeline          :8000
+#   frontend  React (Vite → nginx)            :3000
+#   postgres  Interaction log store           :5432
+#   redis     Query result cache              :6379
+#
+# Volumes
+#   postgres_data   PostgreSQL WAL + tables (named, survives restarts)
+#   redis_data      Redis AOF persistence     (named, survives restarts)
+#   faiss_data      FAISS vector index files  (named, shared between backend
+#                   and the ingestion script via --volumes-from or bind)
+#
+# Usage
+#   cp .env.example .env          # fill in AWS credentials
+#   docker-compose up --build     # first run
+#   docker-compose up             # subsequent runs (no rebuild)
+#   docker-compose down -v        # teardown including volumes
+# ─────────────────────────────────────────────────────────────────────────────
+
+networks:
+  drugcheck:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+  faiss_data:
+
+services:
+
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: drugcheck-postgres
+    restart: unless-stopped
+    networks: [drugcheck]
+    environment:
+      POSTGRES_DB:       drug_rag
+      POSTGRES_USER:     postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test:     ["CMD-SHELL", "pg_isready -U postgres -d drug_rag"]
+      interval: 5s
+      timeout:  5s
+      retries:  10
+      start_period: 10s
+
+  # ── Redis ──────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: drugcheck-redis
+    restart: unless-stopped
+    networks: [drugcheck]
+    # Enable AOF persistence so the query cache survives container restarts
+    command: redis-server --appendonly yes --appendfsync everysec
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test:     ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout:  3s
+      retries:  10
+      start_period: 5s
+
+  # ── Backend (FastAPI) ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context:    .
+      dockerfile: backend/Dockerfile
+    container_name: drugcheck-backend
+    restart: unless-stopped
+    networks: [drugcheck]
+    env_file: .env
+    environment:
+      # Override connection strings to use Docker service names, not localhost
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/drug_rag
+      REDIS_URL:    redis://redis:6379/0
+      # Emit JSON logs inside containers (easier for log aggregators)
+      LOG_JSON:  "true"
+      LOG_LEVEL: INFO
+      # FAISS index lives on the named volume, not in the image layer
+      FAISS_INDEX_PATH: /data/processed/faiss_index
+    ports:
+      - "8000:8000"
+    volumes:
+      # faiss_data: shared named volume for the FAISS index + processed docs
+      - faiss_data:/data/processed
+      # raw data directory: bind-mount so you can drop files without rebuild
+      - ./data/raw:/data/raw:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:     ["CMD-SHELL", "wget -qO- http://localhost:8000/api/v1/health || exit 1"]
+      interval: 10s
+      timeout:  5s
+      retries:  6
+      start_period: 20s
+
+  # ── Frontend (React → nginx) ───────────────────────────────────────────────
+  frontend:
+    build:
+      context:    ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Passed at build-time so Vite bakes the URL into the bundle
+        VITE_API_URL: http://localhost:8000/api/v1
+    container_name: drugcheck-frontend
+    restart: unless-stopped
+    networks: [drugcheck]
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
