@@ -47,8 +47,12 @@ async def lifespan(app: FastAPI):
     configure_logging(log_level=settings.log_level, json_logs=settings.log_json)
     logger.info("Starting", app=settings.app_name, version="1.0.0", env="production" if not settings.debug else "development")
 
-    from app.utils.db import init_db
-    await init_db()
+    # Initialise DB schema (non-fatal if PostgreSQL is down)
+    try:
+        from app.utils.db import init_db
+        await init_db()
+    except Exception as exc:
+        logger.warning("Database not available at startup — interaction logging disabled", error=str(exc))
 
     # Warm Redis connection (non-fatal if Redis is down)
     try:
